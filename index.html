@@ -34,10 +34,11 @@ header.top h1{font-size:clamp(64px,19vw,104px);margin-top:18px}
 .title{font:600 20px/1.2 "Hanken Grotesk",sans-serif;margin:40px 0 4px}
 .card{border-top:1px solid var(--ink);margin-top:10px}
 .list,.card.plan{margin-top:-26px;border-top:0}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
-.who button{min-height:92px;border-radius:999px;background:var(--pine);color:#fff;font:800 32px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
-.who button:nth-child(4n+2),.who button:nth-child(4n+3){background:var(--hot)}
-.who button:active{background:var(--ink)}
+body.pick{background:var(--pine);padding-bottom:0}
+body.pick header.top{min-height:100dvh;margin-bottom:0;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.who button{min-height:84px;border-radius:999px;background:#fff;color:var(--pine);font:800 32px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.who button:active{background:var(--hot);color:#fff}
 .person::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg);flex:none;margin-right:4px}
 .list{border-top:1px solid var(--ink)}
 .person{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -92,7 +93,7 @@ nav.tabs button[aria-current=page]{color:var(--ink);border-top-color:var(--ink)}
 .view{animation:in .3s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.view{animation:in .2s linear}@keyframes in{from{opacity:0}}}
-@media (hover:hover) and (pointer:fine){.who button:hover{filter:brightness(1.12)}.pill:hover{background:#e5e5e5}.pill.pri:hover{background:#707072}}
+@media (hover:hover) and (pointer:fine){.who button:hover{background:#e9f0ec}.pill:hover{background:#e5e5e5}.pill.pri:hover{background:#707072}}
 </style>
 </head>
 <body>
@@ -193,13 +194,13 @@ requestAnimationFrame(snow);
 
 // ---- views
 const SIZES = ["Shirt", "Pants", "Shoe", "Jacket", "Hat", "Ring"];
-function top(h, sub) {
+function top(h, sub, extra) {
   const on = SYNC && S.online;
-  return `<header class="top"><div class="sync ${on ? "on" : ""}"><i></i>${on ? "Saved for everyone" : "Saved on this phone for now"}</div><h1>${h}</h1>${sub ? `<p class="lede">${sub}</p>` : ""}<canvas class="snow" aria-hidden="true"></canvas></header>`;
+  return `<header class="top"><div class="sync ${on ? "on" : ""}"><i></i>${on ? "Saved for everyone" : "Saved on this phone for now"}</div><h1>${h}</h1>${sub ? `<p class="lede">${sub}</p>` : ""}${extra || ""}<canvas class="snow" aria-hidden="true"></canvas></header>`;
 }
 function vWho() {
-  return `<div class="view">${top("Who are you?", "Pick your name. This phone remembers it.")}
-    <div class="who">${S.cfg.people.map((p, i) => `<button data-act="iam" data-i="${i}">${esc(p)}</button>`).join("")}</div></div>`;
+  return `<div class="view">${top("Who are you?", "Pick your name. This phone remembers it.",
+    `<div class="who">${S.cfg.people.map((p, i) => `<button data-act="iam" data-i="${i}">${esc(p)}</button>`).join("")}</div>`)}</div>`;
 }
 function vShop() {
   const me = S.me, mine = pkey(me);
@@ -267,7 +268,7 @@ function vPlan() {
 function render() {
   const app = $("#app");
   if (!S.cfg || !S.cfg.people) { app.innerHTML = `<div class="view">${top("Shop Day")}<p class="lede">This page needs the family link to know who's shopping. Open the link you were sent.</p></div>`; return; }
-  const noMe = S.me == null; $("#tabs").hidden = noMe;
+  const noMe = S.me == null; $("#tabs").hidden = noMe; document.body.classList.toggle("pick", noMe);
   app.innerHTML = noMe ? vWho() : S.open != null ? vPerson(S.open) : S.tab === "me" ? vMe() : S.tab === "plan" ? vPlan() : vShop();
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === S.tab && S.open == null ? "page" : "false"));
 }
