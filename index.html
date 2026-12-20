@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f1e7">
+<title>Shop Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#1c1a17;--mute:#6b6459;--line:#e4dccd;--pine:#1f4d3a;--pine-soft:#e3ece6;--berry:#a3271f;
+  --ease:cubic-bezier(.23,1,.32,1);--pad:max(18px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100dvh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+button{transition:transform .16s var(--ease),background .16s,color .16s}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:560px;margin:0 auto;padding:0 var(--pad)}
+header.top{padding:calc(18px + env(safe-area-inset-top)) 0 6px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header.top h1{font-size:30px;line-height:1.1}
+.sync{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:#b98a1c;display:block}
+.sync.on i{background:var(--pine)}
+.lede{color:var(--mute);margin:2px 0 18px}
+.title{font-size:22px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.person{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;min-height:72px}
+.ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pine-soft);color:var(--pine);display:grid;place-items:center;font:600 18px Fraunces,serif}
+.person b{display:block;font-weight:600;font-size:17px}
+.person span{color:var(--mute);font-size:14px}
+.person .go{margin-left:auto;color:var(--mute);font-size:20px}
+.pips{display:flex;gap:4px;margin-top:6px}
+.pips u{width:22px;height:5px;border-radius:3px;background:var(--line);text-decoration:none}
+.pips u.f{background:var(--pine)}
+.pips u.me{background:var(--berry)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.who button{padding:18px 12px;font:600 19px Fraunces,serif;min-height:64px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px}
+.pill.pri{background:var(--pine);color:#fff;border-color:var(--pine)}
+.pill.sm{min-height:36px;padding:0 12px;font-size:14px}
+.pill.on{background:var(--pine-soft);border-color:var(--pine);color:var(--pine)}
+.pill.warn{border-color:var(--berry);color:var(--berry)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--pine-soft);color:var(--pine);font-weight:500;font-size:15px}
+.chip button{color:var(--pine);opacity:.6;width:28px;height:28px;margin:-6px -8px -6px -2px;font-size:18px}
+.row{padding:14px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row p{font-size:16px;overflow-wrap:anywhere}
+.row small{color:var(--mute);font-size:13px;display:block;margin-top:2px}
+.row .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row.done p{text-decoration:line-through;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--berry)}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.add input:focus{outline:2px solid var(--pine);outline-offset:0;border-color:transparent}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:10px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.empty{color:var(--mute);padding:16px;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.back{min-height:44px;color:var(--pine);font-weight:600;margin:calc(10px + env(safe-area-inset-top)) 0 0 -4px;padding:0 4px}
+.big{font-size:34px;line-height:1.05;margin-top:6px}
+.stop{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px;border-top:1px solid var(--line)}
+.stop:first-child{border-top:0}
+.stop .ic{font-size:24px;line-height:1.2}
+.stop time{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.stop b{display:block;font-weight:600;font-size:17px}
+.stop span{color:var(--mute);font-size:14px;display:block}
+.stop a{color:var(--pine);font-weight:600;font-size:14px}
+.stop.now{background:var(--pine-soft);border-radius:13px}
+.stop.now time{color:var(--pine)}
+.stop.past{opacity:.5}
+.pair{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-top:1px solid var(--line);font-weight:500}
+.pair:first-child{border-top:0}
+.pair em{font-style:normal;color:var(--berry);font-size:13px;font-weight:600}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(246,241,231,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px var(--pad) calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav.tabs button{min-height:52px;border-radius:12px;font-weight:600;font-size:15px;color:var(--mute)}
+nav.tabs button[aria-current=page]{background:var(--ink);color:var(--paper)}
+.view{animation:in .28s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}button{transition:none}}
+@media (hover:hover) and (pointer:fine){.person:hover{border-color:var(--pine)}.pill:hover{border-color:var(--pine)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs" id="tabs" hidden><div>
+  <button data-tab="shop">Shop</button><button data-tab="me">My list</button><button data-tab="plan">The plan</button>
+</div></nav>
+<script src="config.js"></script>
+<script>
+(function () {   // wrapped: a global function called top() collides with window.top and kills the whole script
+"use strict";
+// The link carries the room: #k=<code>&d=<base64url JSON of names, pairs, plan>. Nothing personal lives in this file.
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const b64d = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
+const hash = new URLSearchParams(location.hash.slice(1));
+const CODE = hash.get("k") || "";
+const SYNC = window.SHOP_SYNC && window.SHOP_SYNC.url ? window.SHOP_SYNC : null;
+const LS = "shopday:" + CODE;
+const saved = JSON.parse(localStorage.getItem(LS) || "{}");
+const S = { cfg: saved.cfg || null, items: saved.items || {}, pending: saved.pending || [], me: saved.me ?? null, cfgDirty: !!saved.cfgDirty, tab: "shop", open: null, online: false, arm: false };
+if (!S.cfg && hash.get("d")) { try { S.cfg = b64d(hash.get("d")); } catch (e) {} }
+const save = () => localStorage.setItem(LS, JSON.stringify({ cfg: S.cfg, items: S.items, pending: S.pending, me: S.me, cfgDirty: S.cfgDirty }));
+
+// ---- people and pairs
+const name = i => S.cfg.people[i];
+const pairOf = i => S.cfg.pairs.findIndex(p => p.includes(i));
+const partner = i => S.cfg.pairs[pairOf(i)].find(x => x !== i);
+const pairName = k => S.cfg.pairs[k].map(name).join(" & ");
+const pkey = i => S.cfg.pairs[pairOf(i)].slice().sort((a, b) => a - b).join("-");   // a claim remembers the two buyers, so it survives a reshuffle
+const claimName = c => c.split("-").map(x => name(+x)).join(" & ");
+const isMine = (c, i) => c != null && c.split("-").includes(String(i));
+const targets = i => S.cfg.people.map((_, x) => x).filter(x => pairOf(x) !== pairOf(i));
+const list = (person, kind) => Object.values(S.items).filter(x => !x.del && x.person === person && x.kind === kind).sort((a, b) => a.c - b.c);
+const gifts = person => Object.values(S.items).filter(x => !x.del && x.person === person && x.kind !== "size" && x.done && x.claim != null);
+const pairsDone = person => [...new Set(gifts(person).map(x => x.claim))];
+
+// ---- saving
+function put(item) { item.t = Date.now(); S.items[item.id] = item; if (!S.pending.includes(item.id)) S.pending.push(item.id); save(); render(); sync(); }
+function add(person, kind, body, extra) {
+  body = body.trim().slice(0, 300); if (!body) return;
+  put(Object.assign({ id: crypto.randomUUID(), person, kind, body, by: S.me, claim: null, done: false, c: Date.now() }, extra || {}));
+}
+let busy = false;
+async function sync() {
+  if (!SYNC || !CODE || busy) return; busy = true;
+  const sending = S.pending.slice(), sendCfg = S.cfgDirty, sentT = {}; for (const id of sending) if (S.items[id]) sentT[id] = S.items[id].t;
+  try {
+    const r = await fetch(SYNC.url + "/rest/v1/rpc/shop_sync", { method: "POST", headers: { apikey: SYNC.key, Authorization: "Bearer " + SYNC.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_code: CODE, p_config: S.cfg, p_items: sending.map(id => S.items[id]).filter(Boolean), p_force_config: sendCfg }) });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    S.pending = S.pending.filter(id => !sending.includes(id) || (S.items[id] && S.items[id].t !== sentT[id]));   // edited again while it was in flight: send again
+    const next = {}; for (const it of data.items) next[it.id] = it;
+    for (const id of S.pending) if (S.items[id]) next[id] = S.items[id];
+    const changed = JSON.stringify(next) !== JSON.stringify(S.items) || JSON.stringify(data.config) !== JSON.stringify(S.cfg) || !S.online;
+    S.items = next; if (sendCfg) S.cfgDirty = false; if (!S.cfgDirty && data.config && data.config.people) S.cfg = data.config;
+    S.online = true; save(); if (changed && !typing()) render();
+  } catch (e) { if (S.online) { S.online = false; render(); } }
+  busy = false;
+}
+const typing = () => document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement.value;
+setInterval(() => { if (!document.hidden) sync(); }, 4000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
+
+// ---- views
+const SIZES = ["Shirt", "Pants", "Shoe", "Jacket", "Hat", "Ring"];
+function top(h, sub) {
+  const on = SYNC && S.online;
+  return `<header class="top"><h1>${h}</h1><div class="sync ${on ? "on" : ""}"><i></i>${on ? "Saved for everyone" : SYNC ? "Offline, will retry" : "Saved on this phone"}</div></header>${sub ? `<p class="lede">${sub}</p>` : ""}`;
+}
+function vWho() {
+  return `<div class="view">${top("Shop Day", "Tap your name. This phone remembers it.")}
+    <div class="who">${S.cfg.people.map((p, i) => `<button class="card" data-act="iam" data-i="${i}">${esc(p)}</button>`).join("")}</div></div>`;
+}
+function vShop() {
+  const me = S.me, mine = pkey(me);
+  return `<div class="view">${top("Shop Day", `You and ${esc(name(partner(me)))} are shopping for these six.`)}
+    ${targets(me).map(p => {
+      const done = pairsDone(p), w = list(p, "want").length, s = list(p, "size").length, ours = gifts(p).filter(x => isMine(x.claim, me)).length;
+      return `<button class="card person" data-act="open" data-i="${p}"><div class="ava">${esc(name(p)[0])}</div><div><b>${esc(name(p))}</b>
+        <span>${ours ? `You two have ${ours} gift${ours > 1 ? "s" : ""}` : "Nothing from you two yet"} · ${w} wish${w === 1 ? "" : "es"} · ${s} size${s === 1 ? "" : "s"}</span>
+        <div class="pips" aria-label="${done.length} of 3 pairs have a gift">${[0, 1, 2].map(k => `<u class="${k < done.length ? (isMine(done[k], me) ? "me" : "f") : ""}"></u>`).join("")}</div></div><span class="go">›</span></button>`;
+    }).join("")}
+    <p class="note">Bars show how many of the three pairs have a gift for that person. Red is yours.</p></div>`;
+}
+function itemRow(x, viewer) {
+  const mine = isMine(x.claim, viewer), secret = x.person !== viewer;      // the person a gift is for never sees claims
+  let state = "", acts = "";
+  if (secret) {
+    if (x.done) state = `<span class="tag">Bought by ${esc(claimName(x.claim))}</span>`;
+    else if (x.claim != null) state = `<span class="tag">${mine ? "You two are getting this" : esc(claimName(x.claim)) + " are getting this"}</span>`;
+    if (x.claim == null) acts = `<button class="pill sm" data-act="claim" data-id="${x.id}">We'll get it</button><button class="pill sm pri" data-act="bought" data-id="${x.id}">Bought it</button>`;
+    else if (mine) acts = x.done ? `<button class="pill sm" data-act="unclaim" data-id="${x.id}">Undo</button>` : `<button class="pill sm pri" data-act="bought" data-id="${x.id}">Bought it</button><button class="pill sm" data-act="unclaim" data-id="${x.id}">Never mind</button>`;
+  }
+  if (x.by === viewer && x.claim == null) acts += `<button class="pill sm" data-act="del" data-id="${x.id}">Remove</button>`;
+  return `<div class="row ${secret && x.done ? "done" : ""}"><p>${esc(x.body)}</p><small>${x.by === x.person ? "Asked for it" : "Idea from " + esc(name(x.by))} ${state ? "· " + state : ""}</small>${acts ? `<div class="acts">${acts}</div>` : ""}</div>`;
+}
+function sizes(p, edit) {
+  const l = list(p, "size");
+  return `<div class="chips">${l.map(x => `<span class="chip">${esc(x.body)}${edit ? `<button aria-label="Remove ${esc(x.body)}" data-act="del" data-id="${x.id}">×</button>` : ""}</span>`).join("") || `<span class="note" style="margin:0">No sizes yet${edit ? "" : `. Ask ${esc(name(p))} to add them`}.</span>`}</div>`;
+}
+function vPerson(p) {
+  const me = S.me, wants = list(p, "want"), ideas = list(p, "idea");
+  return `<div class="view"><button class="back" data-act="close">‹ Everyone</button><h1 class="big">${esc(name(p))}</h1>
+    <h2 class="title">Sizes</h2>${sizes(p, true)}
+    <form class="add" data-add="size" data-i="${p}"><input placeholder="Add a size, like Shirt M" maxlength="60" aria-label="Add a size for ${esc(name(p))}"><button class="pill pri">Add</button></form>
+    <h2 class="title">Wish list</h2><div class="card">${wants.map(x => itemRow(x, me)).join("") || `<div class="empty">${esc(name(p))} hasn't added anything yet.</div>`}</div>
+    <h2 class="title">Ideas from the family</h2><div class="card">${ideas.map(x => itemRow(x, me)).join("") || `<div class="empty">No ideas yet. Add one below.</div>`}</div>
+    <form class="add" data-add="idea" data-i="${p}"><input placeholder="Suggest a gift or log one you bought" maxlength="300" aria-label="Suggest a gift for ${esc(name(p))}"><button class="pill pri">Add</button></form>
+    <p class="note">${esc(name(p))} can't see ideas, or who is buying what.</p></div>`;
+}
+function vMe() {
+  const me = S.me, wants = list(me, "want"), have = list(me, "size").map(x => x.body.split(" ")[0]);
+  return `<div class="view">${top("My list", "What you put here is what the other three pairs shop from.")}
+    <h2 class="title" style="margin-top:8px">My sizes</h2>${sizes(me, true)}
+    <div class="quick">${SIZES.filter(s => !have.includes(s)).map(s => `<button class="pill sm" data-act="sizeq" data-s="${s}">+ ${s}</button>`).join("")}</div>
+    <form class="add" data-add="size" data-i="${me}"><input id="sizein" placeholder="Shirt M, Shoe 10.5 ..." maxlength="60" aria-label="Add one of your sizes"><button class="pill pri">Add</button></form>
+    <h2 class="title">My wish list</h2><div class="card">${wants.map(x => `<div class="row"><p>${esc(x.body)}</p><div class="acts"><button class="pill sm" data-act="del" data-id="${x.id}">Remove</button></div></div>`).join("") || `<div class="empty">Nothing yet. Add a few things you'd love, big or small.</div>`}</div>
+    <form class="add" data-add="want" data-i="${me}"><input placeholder="Something you'd like" maxlength="300" aria-label="Add to your wish list"><button class="pill pri">Add</button></form>
+    <p class="note">Gifts and ideas for you stay hidden from this phone.</p>
+    <h2 class="title">This phone</h2><div class="chips"><button class="pill" data-act="switch">I'm not ${esc(name(me))}</button><button class="pill" data-act="copy">Copy the link</button></div></div>`;
+}
+function vPlan() {
+  const now = new Date(), today = now.toISOString().slice(0, 10) === S.cfg.date || new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) === S.cfg.date;
+  const mins = now.getHours() * 60 + now.getMinutes(), m = t => +t.split(":")[0] * 60 + +t.split(":")[1];
+  const fmt = t => { let [h, mm] = t.split(":").map(Number); return ((h + 11) % 12 + 1) + ":" + String(mm).padStart(2, "0") + (h < 12 ? " AM" : " PM"); };
+  const plan = S.cfg.plan || [];
+  return `<div class="view">${top("The plan", esc(S.cfg.sub || ""))}
+    <div class="card">${plan.map((s, i) => {
+      const end = s.e ? m(s.e) : (plan[i + 1] ? m(plan[i + 1].s) : m(s.s) + 120), cls = !today ? "" : mins >= end ? "past" : mins >= m(s.s) ? "now" : "";
+      return `<div class="stop ${cls}"><div class="ic" aria-hidden="true">${esc(s.i || "")}</div><div><time>${fmt(s.s)}${s.e ? " – " + fmt(s.e) : ""}${cls === "now" ? " · Now" : ""}</time><b>${esc(s.t)}</b>${s.n ? `<span>${esc(s.n)}</span>` : ""}${s.a ? `<a href="https://maps.google.com/?q=${encodeURIComponent(s.a)}" target="_blank" rel="noopener">Open in Maps</a>` : ""}</div></div>`;
+    }).join("")}</div>
+    <h2 class="title">Pairs</h2><div class="card">${S.cfg.pairs.map((p, k) => `<div class="pair"><span>${esc(pairName(k))}</span>${S.me != null && pairOf(S.me) === k ? "<em>You</em>" : ""}</div>`).join("")}</div>
+    <div class="chips" style="margin-top:12px">${S.arm ? `<button class="pill warn" data-act="mash2">Yes, reshuffle everyone</button><button class="pill" data-act="mash0">Keep these</button>` : `<button class="pill" data-act="mash">Mash it up</button>`}</div>
+    <p class="note">${S.arm ? "New random pairs for the whole family. Gifts already marked stay with whoever bought them." : "Each pair shops for the six people in the other pairs."}</p></div>`;
+}
+function render() {
+  const app = $("#app");
+  if (!S.cfg || !S.cfg.people) { app.innerHTML = `<div class="view">${top("Shop Day")}<p class="lede">This page needs the family link to know who's shopping. Open the link you were sent.</p></div>`; return; }
+  const noMe = S.me == null; $("#tabs").hidden = noMe;
+  app.innerHTML = noMe ? vWho() : S.open != null ? vPerson(S.open) : S.tab === "me" ? vMe() : S.tab === "plan" ? vPlan() : vShop();
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === S.tab && S.open == null ? "page" : "false"));
+}
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]"); if (tab) { S.tab = tab.dataset.tab; S.open = null; S.arm = false; render(); scrollTo(0, 0); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act, x = b.dataset.id && S.items[b.dataset.id], mine = S.me != null && S.cfg ? pkey(S.me) : null;
+  if (a === "iam") { S.me = +b.dataset.i; S.tab = list(S.me, "want").length || list(S.me, "size").length ? "shop" : "me"; save(); render(); }
+  else if (a === "switch") { S.me = null; S.open = null; save(); render(); }
+  else if (a === "open") { S.open = +b.dataset.i; render(); scrollTo(0, 0); }
+  else if (a === "close") { S.open = null; render(); }
+  else if (a === "claim" && x) put({ ...x, claim: mine });
+  else if (a === "bought" && x) put({ ...x, claim: mine, done: true });
+  else if (a === "unclaim" && x) put({ ...x, claim: null, done: false });
+  else if (a === "del" && x) put({ ...x, del: true });
+  else if (a === "sizeq") { const i = $("#sizein"); i.value = b.dataset.s + " "; i.focus(); }
+  else if (a === "copy") { navigator.clipboard.writeText(location.href).then(() => { b.textContent = "Link copied"; }); }
+  else if (a === "mash") { S.arm = true; render(); }
+  else if (a === "mash0") { S.arm = false; render(); }
+  else if (a === "mash2") {
+    const ids = S.cfg.people.map((_, i) => i); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    S.cfg.pairs = []; for (let i = 0; i + 1 < ids.length; i += 2) S.cfg.pairs.push([ids[i], ids[i + 1]]);
+    S.cfgDirty = true; S.arm = false; save(); render(); sync();
+  }
+});
+document.addEventListener("submit", e => {
+  const f = e.target.closest("[data-add]"); if (!f) return; e.preventDefault();
+  const i = $("input", f), kind = f.dataset.add, p = +f.dataset.i;
+  add(p, kind === "idea" && p === S.me ? "want" : kind, i.value);
+});
+if (hash.get("me") != null && S.me == null && S.cfg) { S.me = +hash.get("me"); save(); }   // a personal link can pre-pick the name
+if (hash.get("v")) { const [t, o] = hash.get("v").split("."); S.tab = t; if (o) S.open = +o; }
+render(); sync();
+})();
+</script>
+</body>
+</html>
