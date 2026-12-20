@@ -6,3 +6,4 @@ _short_link.txt
 server/data.json
 server/data.json.tmp
 server/*.log
+server/data-backup-*.json
