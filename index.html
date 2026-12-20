@@ -34,9 +34,10 @@ header.top h1{font-size:clamp(64px,19vw,104px);margin-top:18px}
 .title{font:600 20px/1.2 "Hanken Grotesk",sans-serif;margin:40px 0 4px}
 .card{border-top:1px solid var(--ink);margin-top:10px}
 .list,.card.plan{margin-top:-26px;border-top:0}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
-.who button{min-height:72px;border-radius:999px;background:var(--soft);font:800 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
-.who button:active{background:var(--ink);color:#fff}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.who button{min-height:92px;border-radius:999px;background:var(--pine);color:#fff;font:800 32px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.who button:nth-child(4n+2),.who button:nth-child(4n+3){background:var(--hot)}
+.who button:active{background:var(--ink)}
 .person::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg);flex:none;margin-right:4px}
 .list{border-top:1px solid var(--ink)}
 .person{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -91,7 +92,7 @@ nav.tabs button[aria-current=page]{color:var(--ink);border-top-color:var(--ink)}
 .view{animation:in .3s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.view{animation:in .2s linear}@keyframes in{from{opacity:0}}}
-@media (hover:hover) and (pointer:fine){.who button:hover{background:#e5e5e5}.pill:hover{background:#e5e5e5}.pill.pri:hover{background:#707072}}
+@media (hover:hover) and (pointer:fine){.who button:hover{filter:brightness(1.12)}.pill:hover{background:#e5e5e5}.pill.pri:hover{background:#707072}}
 </style>
 </head>
 <body>
