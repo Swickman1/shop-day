@@ -33,10 +33,11 @@ header.top h1{font-size:clamp(64px,19vw,104px);margin-top:18px}
 .lede{color:var(--mute);margin:12px 0 26px;max-width:34ch}
 .title{font:600 20px/1.2 "Hanken Grotesk",sans-serif;margin:40px 0 4px}
 .card{border-top:1px solid var(--ink);margin-top:10px}
-.list,.who,.card.plan{margin-top:-26px;border-top:0}
-.who{border-top:1px solid var(--ink)}
-.who button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:68px;border-bottom:1px solid var(--line);font:800 38px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-align:left}
-.who button::after,.person::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg);flex:none;margin-right:4px}
+.list,.card.plan{margin-top:-26px;border-top:0}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+.who button{min-height:72px;border-radius:999px;background:var(--soft);font:800 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.who button:active{background:var(--ink);color:#fff}
+.person::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg);flex:none;margin-right:4px}
 .list{border-top:1px solid var(--ink)}
 .person{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
 .person>div:first-child{flex:1;min-width:0}
@@ -90,7 +91,7 @@ nav.tabs button[aria-current=page]{color:var(--ink);border-top-color:var(--ink)}
 .view{animation:in .3s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.view{animation:in .2s linear}@keyframes in{from{opacity:0}}}
-@media (hover:hover) and (pointer:fine){.pill:hover{background:#e5e5e5}.pill.pri:hover{background:#707072}}
+@media (hover:hover) and (pointer:fine){.who button:hover{background:#e5e5e5}.pill:hover{background:#e5e5e5}.pill.pri:hover{background:#707072}}
 </style>
 </head>
 <body>
@@ -196,7 +197,7 @@ function top(h, sub) {
   return `<header class="top"><div class="sync ${on ? "on" : ""}"><i></i>${on ? "Saved for everyone" : "Saved on this phone for now"}</div><h1>${h}</h1>${sub ? `<p class="lede">${sub}</p>` : ""}<canvas class="snow" aria-hidden="true"></canvas></header>`;
 }
 function vWho() {
-  return `<div class="view">${top("Who are you?", "Tap your name. This phone remembers it.")}
+  return `<div class="view">${top("Who are you?", "Pick your name. This phone remembers it.")}
     <div class="who">${S.cfg.people.map((p, i) => `<button data-act="iam" data-i="${i}">${esc(p)}</button>`).join("")}</div></div>`;
 }
 function vShop() {
