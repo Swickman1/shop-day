@@ -120,7 +120,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const b64d = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
 const hash = new URLSearchParams(location.hash.slice(1));
 const CODE = hash.get("k") || "";
-const SYNC = window.SHOP_SYNC && window.SHOP_SYNC.url ? window.SHOP_SYNC : null;
+const SYNC = window.SHOP_SYNC && window.SHOP_SYNC.endpoint ? window.SHOP_SYNC : null;
 const LS = "shopday:" + CODE;
 const saved = JSON.parse(localStorage.getItem(LS) || "{}");
 const S = { cfg: saved.cfg || null, items: saved.items || {}, pending: saved.pending || [], me: saved.me ?? null, cfgDirty: !!saved.cfgDirty, tab: "shop", open: null, online: false, arm: false };
@@ -152,7 +152,7 @@ async function sync() {
   if (!SYNC || !CODE || busy) return; busy = true;
   const sending = S.pending.slice(), sendCfg = S.cfgDirty, sentT = {}; for (const id of sending) if (S.items[id]) sentT[id] = S.items[id].t;
   try {
-    const r = await fetch(SYNC.url + "/rest/v1/rpc/shop_sync", { method: "POST", headers: { apikey: SYNC.key, Authorization: "Bearer " + SYNC.key, "Content-Type": "application/json" },
+    const r = await fetch(SYNC.endpoint, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, SYNC.key ? { apikey: SYNC.key, Authorization: "Bearer " + SYNC.key } : {}),
       body: JSON.stringify({ p_code: CODE, p_config: S.cfg, p_items: sending.map(id => S.items[id]).filter(Boolean), p_force_config: sendCfg }) });
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();

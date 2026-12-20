@@ -3,3 +3,6 @@ _link.txt
 _shots/
 _family_link.txt
 _short_link.txt
+server/data.json
+server/data.json.tmp
+server/*.log
