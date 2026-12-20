@@ -217,11 +217,12 @@ function vShop() {
   return `<div class="view">${top("Shop for six", `You and ${esc(name(partner(me)))} are a pair. ${targets(me).filter(p => (check(p, me) || {}).done).length} of 6 done.`)}
     <div class="list">${targets(me).map(p => {
       const done = pairsDone(p), w = list(p, "want").length, s = list(p, "size").length, c = check(p, me), ok = !!(c && c.done);
+      const taken = list(p, "want").filter(x => x.claim != null).length;
       const ours = gifts(p).filter(x => x.kind !== "check" && isMine(x.claim, me)).length;
       return `<div class="person ${ok ? "ok" : ""}"><button class="tick" data-act="tick" data-i="${p}" aria-pressed="${ok}" aria-label="Done shopping for ${esc(name(p))}"></button>
         <button class="open" data-act="open" data-i="${p}"><div><b>${esc(name(p))}</b>
         <span class="${ok ? "ok" : ours ? "hot" : ""}">${ok ? "Done. You two are finished here" : ours ? `You two have ${ours} gift${ours > 1 ? "s" : ""}` : "Nothing from you two yet"}</span>
-        <span>${w} wish${w === 1 ? "" : "es"} and ${s} size${s === 1 ? "" : "s"} listed</span></div>
+        <span>${w} wish${w === 1 ? "" : "es"}${w ? `, ${taken} already taken` : ""}, ${s} size${s === 1 ? "" : "s"}</span></div>
         <div class="count" aria-label="${done.length} of 3 pairs are done"><i>${done.length}</i>/3<small>pairs done</small></div></button></div>`;
     }).join("")}</div>
     <p class="note">Tick the circle when you two are done shopping for someone. Three pairs shop for each person; the number is how many are done.</p></div>`;
@@ -251,7 +252,7 @@ function vPerson(p) {
     <h2 class="title">Wish list</h2><div class="card">${wants.map(x => itemRow(x, me)).join("") || `<div class="empty">${esc(name(p))} hasn't added anything yet.</div>`}</div>
     <h2 class="title">Ideas from the family</h2><div class="card">${ideas.map(x => itemRow(x, me)).join("") || `<div class="empty">No ideas yet. Add one below.</div>`}</div>
     <form class="add" data-add="idea" data-i="${p}"><input placeholder="Suggest a gift or log one you bought" maxlength="300" aria-label="Suggest a gift for ${esc(name(p))}"><button class="pill pri">Add</button></form>
-    <p class="note">${esc(name(p))} can't see ideas, or who is buying what.</p></div>`;
+    <p class="note">Tap "We'll get it" before you head to the store so no other pair buys the same thing, then "Bought it" once you have it. ${esc(name(p))} can't see any of this.</p></div>`;
 }
 function vMe() {
   const me = S.me, wants = list(me, "want"), have = list(me, "size").map(x => x.body.split(" ")[0]);
