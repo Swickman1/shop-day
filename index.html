@@ -253,7 +253,7 @@ function vPlan() {
   const fmt = t => { let [h, mm] = t.split(":").map(Number); return ((h + 11) % 12 + 1) + ":" + String(mm).padStart(2, "0") + (h < 12 ? " AM" : " PM"); };
   const plan = S.cfg.plan || [];
   return `<div class="view">${top("The plan", esc(S.cfg.sub || ""))}
-    <div class="card plan">${plan.map(s, i) => {
+    <div class="card plan">${plan.map((s, i) => {
       const end = s.e ? m(s.e) : (plan[i + 1] ? m(plan[i + 1].s) : m(s.s) + 120), cls = !today ? "" : mins >= end ? "past" : mins >= m(s.s) ? "now" : "";
       return `<div class="stop ${cls}"><div class="when"><b>${fmt(s.s).split(" ")[0]}</b>${fmt(s.s).split(" ")[1]}</div><div class="what">${cls === "now" ? "<em>Happening now</em>" : ""}<b>${esc(s.t)}</b>${s.n ? `<span>${esc(s.n)}</span>` : ""}${s.e ? `<time>Until ${fmt(s.e)}</time>` : ""}${s.a ? `<a href="https://maps.google.com/?q=${encodeURIComponent(s.a)}" target="_blank" rel="noopener">Open in Maps</a>` : ""}</div></div>`;
     }).join("")}</div>
